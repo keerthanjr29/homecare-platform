@@ -1,0 +1,1304 @@
+.admin-page {
+  min-height: 100vh;
+  background: #f5f7fb;
+  color: #172b4d;
+}
+
+.admin-navbar {
+  min-height: 76px;
+  padding: 15px max(25px, calc((100% - 1180px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-bottom: 1px solid #e5e9f1;
+}
+
+.admin-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: Manrope, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.admin-brand > span:last-child > span {
+  color: #315ee7;
+}
+
+.admin-brand-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #315ee7;
+  border-radius: 11px;
+}
+
+.admin-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.admin-nav-right button,
+.admin-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 15px;
+  color: #263958;
+  background: white;
+  border: 1px solid #dfe5ef;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-container {
+  width: min(1180px, calc(100% - 40px));
+  margin: 42px auto 70px;
+}
+
+.admin-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 27px;
+}
+
+.admin-eyebrow {
+  margin: 0 0 8px;
+  color: #315ee7;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.admin-heading h1 {
+  margin: 0;
+  font-family: Manrope, sans-serif;
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+
+.admin-heading > div > p:last-child {
+  margin: 9px 0 0;
+  color: #758096;
+  font-size: 14px;
+}
+
+.admin-refresh:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.admin-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  background: white;
+  border: 1px solid #e5e9f1;
+  border-radius: 13px;
+}
+
+.admin-stat > span {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  color: #315ee7;
+  background: #edf2ff;
+  border-radius: 11px;
+}
+
+.admin-stat strong,
+.admin-stat small {
+  display: block;
+}
+
+.admin-stat strong {
+  font-size: 23px;
+  line-height: 1.3;
+}
+
+.admin-stat small {
+  margin-top: 3px;
+  color: #758096;
+  font-size: 12px;
+}
+
+.admin-bookings-section {
+  padding: 25px;
+  background: white;
+  border: 1px solid #e5e9f1;
+  border-radius: 15px;
+}
+
+.admin-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.admin-section-heading h2 {
+  margin: 0;
+  font-family: Manrope, sans-serif;
+  font-size: 22px;
+}
+
+.admin-section-heading > span {
+  color: #758096;
+  font-size: 13px;
+}
+
+.admin-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 23px 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.admin-filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  color: #637087;
+  background: #f7f8fb;
+  border: 1px solid #e8ebf2;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+
+.admin-filters button.active {
+  color: white;
+  background: #315ee7;
+  border-color: #315ee7;
+}
+
+.admin-filters button span {
+  opacity: .8;
+}
+
+.admin-booking-list {
+  display: grid;
+  gap: 15px;
+}
+
+.admin-booking-card {
+  padding: 21px;
+  border: 1px solid #e7eaf1;
+  border-radius: 12px;
+}
+
+.admin-booking-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-booking-label {
+  color: #8490a4;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.admin-booking-top h3 {
+  margin: 5px 0 0;
+  font-size: 18px;
+}
+
+.admin-status {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #f0f2f6;
+  color: #596579;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+.status-pending { color: #9a6500; background: #fff4d9; }
+.status-assigned { color: #3159b8; background: #eaf0ff; }
+.status-accepted { color: #176b9b; background: #e4f5ff; }
+.status-completed { color: #187548; background: #e6f7ee; }
+.status-rejected, .status-cancelled { color: #a23b47; background: #fff0f1; }
+
+.admin-booking-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin-top: 20px;
+}
+
+.admin-booking-details > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #6d788c;
+  font-size: 13px;
+}
+
+.admin-booking-details svg {
+  flex-shrink: 0;
+  color: #8492aa;
+}
+
+.admin-booking-details strong {
+  color: #273852;
+}
+
+.admin-booking-notes {
+  margin: 15px 0 0;
+  padding: 11px 13px;
+  color: #596579;
+  background: #f7f8fb;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.admin-assign-area {
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px solid #edf0f5;
+}
+
+.admin-assign-area label {
+  display: block;
+  margin-bottom: 9px;
+  color: #34415a;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.admin-assign-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.admin-assign-controls select {
+  flex: 1;
+  min-width: 0;
+  min-height: 43px;
+  padding: 9px 12px;
+  color: #263958;
+  background: white;
+  border: 1px solid #dfe5ef;
+  border-radius: 8px;
+}
+
+.admin-assign-controls button {
+  min-width: 105px;
+  padding: 10px 17px;
+  color: white;
+  background: #315ee7;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-assign-controls button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.admin-no-professional {
+  display: block;
+  margin-top: 9px;
+  color: #9a6500;
+  font-size: 12px;
+}
+
+.admin-assigned {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 18px;
+  padding: 13px;
+  color: #187548;
+  background: #eaf7ef;
+  border-radius: 9px;
+}
+
+.admin-assigned strong,
+.admin-assigned small {
+  display: block;
+}
+
+.admin-assigned small {
+  margin-top: 3px;
+  color: #668174;
+  font-size: 11px;
+}
+
+.admin-empty {
+  display: flex;
+  min-height: 180px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #8490a4;
+  text-align: center;
+}
+
+.admin-empty h3 {
+  margin: 12px 0 4px;
+  color: #273852;
+}
+
+.admin-empty p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.admin-alert {
+  margin-bottom: 18px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.admin-error {
+  color: #a23b47;
+  background: #fff0f1;
+}
+
+.admin-success {
+  color: #187548;
+  background: #e6f7ee;
+}
+
+@media (max-width: 800px) {
+  .admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-navbar {
+    padding: 14px 18px;
+  }
+
+  .admin-nav-right {
+    gap: 9px;
+    font-size: 12px;
+  }
+
+  .admin-container {
+    width: calc(100% - 28px);
+    margin-top: 28px;
+  }
+
+  .admin-heading {
+    align-items: flex-start;
+  }
+
+  .admin-heading h1 {
+    font-size: 26px;
+  }
+
+  .admin-refresh {
+    padding: 9px;
+    font-size: 0;
+  }
+
+  .admin-stats {
+    gap: 9px;
+  }
+
+  .admin-stat {
+    gap: 9px;
+    padding: 13px 10px;
+  }
+
+  .admin-stat > span {
+    width: 35px;
+    height: 35px;
+  }
+
+  .admin-stat strong {
+    font-size: 19px;
+  }
+
+  .admin-stat small {
+    font-size: 10px;
+  }
+
+  .admin-bookings-section {
+    padding: 16px 12px;
+  }
+
+  .admin-booking-card {
+    padding: 15px;
+  }
+
+  .admin-booking-details {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .admin-assign-controls {
+    flex-direction: column;
+  }
+
+  .admin-assign-controls button {
+    min-height: 42px;
+  }
+}
+
+
+/* ADMIN DISPUTE MANAGEMENT */
+
+.admin-disputes-section,
+.admin-refunds-section {
+  margin-top: 42px;
+}
+
+.admin-disputes-section > .admin-section-heading p:not(.admin-eyebrow),
+.admin-refunds-section > .admin-section-heading p:not(.admin-eyebrow) {
+  color: #718096;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.admin-dispute-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 22px 0;
+}
+
+.admin-dispute-stats > div {
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-dispute-stats svg {
+  color: #4169a8;
+}
+
+.admin-dispute-stats strong {
+  font-size: 20px;
+  color: #172033;
+}
+
+.admin-dispute-stats span {
+  color: #718096;
+  font-size: 12px;
+}
+
+.admin-dispute-stats > div {
+  flex-wrap: wrap;
+}
+
+.admin-dispute-filters {
+  margin-bottom: 20px;
+}
+
+.admin-dispute-list,
+.admin-refund-list {
+  display: grid;
+  gap: 18px;
+}
+
+.admin-dispute-card,
+.admin-refund-card {
+  background: #fff;
+  border: 1px solid #e6ebf2;
+  border-radius: 15px;
+  padding: 22px;
+}
+
+.admin-dispute-header,
+.admin-refund-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.admin-dispute-header h3,
+.admin-refund-top h3 {
+  font-size: 19px;
+  margin-top: 7px;
+  color: #172033;
+}
+
+.admin-dispute-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: #edf2f7;
+  color: #42526a;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.admin-dispute-status.status-open {
+  background: #fff4df;
+  color: #a56600;
+}
+
+.admin-dispute-status.status-under_review {
+  background: #e8f1ff;
+  color: #245da8;
+}
+
+.admin-dispute-status.status-resolved,
+.admin-dispute-status.status-processed {
+  background: #e5f7ed;
+  color: #16804a;
+}
+
+.admin-dispute-status.status-rejected {
+  background: #ffeded;
+  color: #bd3434;
+}
+
+.admin-dispute-people,
+.admin-dispute-booking,
+.admin-refund-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.admin-dispute-people > div,
+.admin-dispute-booking > div,
+.admin-refund-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.admin-dispute-people small,
+.admin-dispute-booking small,
+.admin-refund-details small {
+  color: #8994a5;
+  font-size: 11px;
+}
+
+.admin-dispute-people strong,
+.admin-dispute-booking strong,
+.admin-refund-details strong {
+  color: #273449;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.admin-dispute-people span,
+.admin-refund-details span {
+  color: #718096;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.admin-dispute-message,
+.admin-dispute-response,
+.admin-resolution-result {
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 14px;
+}
+
+.admin-dispute-message {
+  background: #fff8ed;
+  border: 1px solid #f5e5c9;
+}
+
+.admin-dispute-response {
+  background: #eff6ff;
+  border: 1px solid #dce9fa;
+}
+
+.admin-dispute-message strong,
+.admin-dispute-response strong,
+.admin-resolution-result > strong {
+  font-size: 12px;
+  color: #273449;
+}
+
+.admin-dispute-message p,
+.admin-dispute-response p,
+.admin-resolution-result p {
+  margin-top: 8px;
+  color: #536176;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.admin-resolution-form {
+  border-top: 1px solid #e9edf3;
+  margin-top: 20px;
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-resolution-form h4 {
+  color: #172033;
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.admin-resolution-form label {
+  color: #45546a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-resolution-form select,
+.admin-resolution-form textarea,
+.admin-refund-input input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  background: #fff;
+  color: #273449;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.admin-resolution-form select:focus,
+.admin-resolution-form textarea:focus,
+.admin-refund-input input:focus {
+  border-color: #4779c3;
+  box-shadow: 0 0 0 3px rgba(71, 121, 195, 0.1);
+}
+
+.admin-resolution-form textarea {
+  resize: vertical;
+  min-height: 85px;
+}
+
+.admin-refund-input {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 5px;
+}
+
+.admin-refund-input small {
+  color: #8490a1;
+  font-size: 11px;
+}
+
+.admin-resolve-button {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 8px;
+  background: #1e3a60;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.admin-resolve-button:hover {
+  background: #294f80;
+}
+
+.admin-resolve-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-resolution-result {
+  background: #f3f7fb;
+  border: 1px solid #e2eaf3;
+}
+
+.admin-resolution-result > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+  color: #52647c;
+  font-size: 12px;
+}
+
+.admin-resolution-result small {
+  display: block;
+  margin-top: 10px;
+  color: #8994a5;
+  font-size: 11px;
+}
+
+.admin-refunds-section {
+  margin-bottom: 50px;
+}
+
+.admin-refund-card {
+  border-left: 4px solid #27845a;
+}
+
+.admin-refund-details {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 18px;
+}
+
+.admin-refund-demo-note {
+  border-top: 1px solid #edf0f4;
+  padding-top: 12px;
+  margin-top: 12px;
+  color: #8994a5;
+  font-size: 11px;
+}
+
+@media (max-width: 650px) {
+  .admin-dispute-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-dispute-people,
+  .admin-dispute-booking,
+  .admin-refund-details {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-dispute-card,
+  .admin-refund-card {
+    padding: 16px;
+  }
+
+  .admin-dispute-header,
+  .admin-refund-top {
+    flex-direction: column;
+  }
+
+  .admin-resolve-button {
+    width: 100%;
+  }
+}
+
+/* Professional Verification */
+.admin-verification-section {
+  margin: 28px 0;
+}
+
+.admin-verification-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.admin-verification-card {
+  background: #fff;
+  border: 1px solid #e7ebf2;
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.admin-verification-card h3 {
+  margin: 0 0 12px;
+  color: #172033;
+}
+
+.admin-verification-card p {
+  margin: 9px 0;
+  color: #64748b;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.admin-verification-card textarea {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid #dce2eb;
+  border-radius: 9px;
+  resize: vertical;
+  font: inherit;
+}
+
+.admin-verification-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.admin-verification-actions button {
+  flex: 1;
+  padding: 11px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-approve-button {
+  background: #15803d;
+}
+
+.admin-reject-button {
+  background: #dc2626;
+}
+
+.admin-verification-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-management-form {
+  background: #fff;
+  border: 1px solid #e7ebf2;
+  border-radius: 14px;
+  padding: 22px;
+  margin: 18px 0;
+  display: grid;
+  gap: 14px;
+}
+
+.admin-management-form h3,
+.admin-management-form h4 {
+  margin: 0;
+  color: #172033;
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.admin-management-form input,
+.admin-management-form select,
+.admin-management-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #dce2eb;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.admin-management-form textarea {
+  resize: vertical;
+  min-height: 75px;
+}
+
+.admin-management-form label {
+  display: grid;
+  gap: 7px;
+  color: #475569;
+  font-size: 13px;
+}
+
+.admin-management-form button {
+  justify-self: start;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+.admin-management-list {
+  display: grid;
+  gap: 10px;
+}
+
+.admin-management-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 18px;
+  border: 1px solid #e7ebf2;
+  border-radius: 10px;
+  background: white;
+}
+
+.admin-management-item p {
+  margin: 5px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.admin-management-form {
+  background: #fff;
+  border: 1px solid #e7ebf2;
+  border-radius: 14px;
+  padding: 22px;
+  margin: 18px 0;
+  display: grid;
+  gap: 14px;
+}
+
+.admin-management-form h3,
+.admin-management-form h4 {
+  margin: 0;
+  color: #172033;
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.admin-management-form input,
+.admin-management-form select,
+.admin-management-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #dce2eb;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.admin-management-form textarea {
+  resize: vertical;
+  min-height: 75px;
+}
+
+.admin-management-form label {
+  display: grid;
+  gap: 7px;
+  color: #475569;
+  font-size: 13px;
+}
+
+.admin-management-form button {
+  justify-self: start;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+.admin-management-list {
+  display: grid;
+  gap: 10px;
+}
+
+.admin-management-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 18px;
+  border: 1px solid #e7ebf2;
+  border-radius: 10px;
+  background: white;
+}
+
+.admin-management-item p {
+  margin: 5px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.admin-catalog-item {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.admin-edit-form {
+  width: 100%;
+  display: grid;
+  gap: 13px;
+}
+
+.admin-edit-form h3,
+.admin-edit-form h4 {
+  margin: 0;
+}
+
+.admin-edit-form input,
+.admin-edit-form select,
+.admin-edit-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #dce2eb;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.admin-edit-form textarea {
+  min-height: 75px;
+  resize: vertical;
+}
+
+.admin-edit-form label {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+}
+
+.admin-edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-edit-actions button {
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.admin-edit-actions button:first-child {
+  background: #172f55;
+  color: white;
+}
+
+.admin-edit-actions button:last-child {
+  background: #e9eef5;
+  color: #24344d;
+}
+
+.admin-edit-actions button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* REVIEW MANAGEMENT */
+
+.admin-reviews-section {
+  margin-top: 28px;
+}
+
+.admin-review-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.admin-review-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid var(--border-color, #333);
+  border-radius: 14px;
+  background: var(--card-background, #171717);
+}
+
+.admin-review-stats svg {
+  color: #d6ad55;
+}
+
+.admin-review-stats strong {
+  font-size: 25px;
+}
+
+.admin-review-stats span {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.admin-review-list {
+  display: grid;
+  gap: 16px;
+}
+
+
+
+.admin-review-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.admin-review-top h3 {
+  margin: 8px 0 0;
+}
+
+.admin-review-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: rgba(214, 173, 85, 0.12);
+  color: #d6ad55;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-review-people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.admin-review-people > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.admin-review-people small {
+  opacity: 0.65;
+}
+
+.admin-review-people strong {
+  overflow-wrap: anywhere;
+}
+
+.admin-review-message {
+  padding: 15px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.admin-review-message p {
+  margin: 8px 0 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.admin-review-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+@media (max-width: 600px) {
+  .admin-review-stats,
+  .admin-review-people {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-review-top {
+    align-items: flex-start;
+  }
+}
+
+
+
+.admin-review-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid rgba(214, 173, 85, 0.2);
+  border-radius: 14px;
+  background: transparent;
+}
+
+
+
+/* Review card visible gold outline */
+.admin-review-card {
+  padding: 20px;
+  border: 2px solid #c99b3b !important;
+  border-radius: 14px;
+  background: #171717;
+  box-shadow: 0 0 0 1px rgba(201, 155, 59, 0.2);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-review-card:hover {
+  border-color: #f0c45c !important;
+  box-shadow: 0 0 12px rgba(240, 196, 92, 0.2);
+}
+
+/* FORCE VISIBLE REVIEW CARDS */
+.admin-reviews-section .admin-review-list .admin-review-card {
+  background: #242424 !important;
+  border: 3px solid #e5b94f !important;
+  border-radius: 14px !important;
+  padding: 24px !important;
+  display: block !important;
+  width: 100%;
+  box-shadow: 0 0 15px rgba(229, 185, 79, 0.25) !important;
+}
+
+.admin-reviews-section .admin-review-list .admin-review-card:hover {
+  border-color: #ffffff !important;
+}
+
+/* LIGHT REVIEW CARDS */
+.admin-reviews-section .admin-review-list .admin-review-card {
+  background: #ffffff !important;
+  border: 2px solid #d6ad55 !important;
+  border-radius: 14px !important;
+  padding: 24px !important;
+  color: #222222 !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+.admin-reviews-section .admin-review-card h3,
+.admin-reviews-section .admin-review-card strong {
+  color: #222222 !important;
+}
+
+.admin-reviews-section .admin-review-card small,
+.admin-reviews-section .admin-review-footer {
+  color: #666666 !important;
+}
+
+.admin-reviews-section .admin-review-message {
+  background: #f5f5f5 !important;
+  border: 1px solid #e5e5e5 !important;
+  color: #222222 !important;
+}
+
+.admin-reviews-section .admin-review-message p {
+  color: #444444 !important;
+}
