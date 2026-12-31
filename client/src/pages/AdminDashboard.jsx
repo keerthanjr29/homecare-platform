@@ -159,17 +159,30 @@ export default function AdminDashboard() {
   );
 
   const getEligibleProfessionals = (booking) => {
-    const category = booking.service?.category;
+  const category = booking.service?.category;
 
-    return professionals.filter((professional) => {
-      return (
-        professional.verificationStatus === "approved" &&
-        professional.isAvailable === true &&
-        professional.user?.isActive === true &&
-        professional.serviceCategories?.includes(category)
-      );
-    });
-  };
+  const rejectedProfessionalId =
+    booking.status === "rejected"
+      ? String(
+          booking.professional?._id ||
+          booking.professional?.id ||
+          booking.professional ||
+          ""
+        )
+      : "";
+
+  return professionals.filter((professional) => {
+    const professionalId = String(professional._id || professional.id);
+
+    return (
+      professional.verificationStatus === "approved" &&
+      professional.isAvailable === true &&
+      professional.user?.isActive === true &&
+      professional.serviceCategories?.includes(category) &&
+      professionalId !== rejectedProfessionalId
+    );
+  });
+};
 
 
   const handleApproveProfessional = async (professional) => {
@@ -870,7 +883,7 @@ export default function AdminDashboard() {
                       </p>
                     )}
 
-                    {booking.professional ? (
+                    {booking.professional && booking.status !== "rejected" ? (
                       <div className="admin-assigned">
                         <UserCheck size={18} />
                         <div>
@@ -878,10 +891,12 @@ export default function AdminDashboard() {
                           <small>{booking.professional.city || ""}</small>
                         </div>
                       </div>
-                    ) : booking.status === "pending" ? (
+                    ) : ["pending", "rejected"].includes(booking.status) ? (
                       <div className="admin-assign-area">
                         <label htmlFor={`professional-${booking._id}`}>
-                          Assign a professional
+                          {booking.status === "rejected"
+                            ? "Reassign to another professional"
+                            : "Assign a professional"}
                         </label>
 
                         <div className="admin-assign-controls">
@@ -914,7 +929,11 @@ export default function AdminDashboard() {
                               busyId === booking._id
                             }
                           >
-                            {busyId === booking._id ? "Assigning..." : "Assign"}
+                            {busyId === booking._id
+                              ? "Assigning..."
+                              : booking.status === "rejected"
+                                ? "Reassign"
+                                : "Assign"}
                           </button>
                         </div>
 

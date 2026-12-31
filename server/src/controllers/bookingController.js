@@ -377,9 +377,16 @@ const assignProfessional = async (req, res) => {
                 throw new Error("BOOKING_NOT_FOUND");
             }
 
-            if (booking.status !== "pending") {
-                throw new Error("BOOKING_ALREADY_UPDATED");
-            }
+            if (!["pending", "rejected"].includes(booking.status)) {
+    throw new Error("BOOKING_ALREADY_UPDATED");
+}
+
+if (
+    booking.status === "rejected" &&
+    String(booking.professional) === String(professional._id)
+) {
+    throw new Error("SAME_REJECTED_PROFESSIONAL");
+}
 
             if (
                 !Array.isArray(professional.serviceCategories) ||
@@ -407,11 +414,47 @@ const assignProfessional = async (req, res) => {
                 throw new Error("SCHEDULE_CONFLICT");
             }
 
+            if (booking.status === "rejected") {
+    const now = new Date();
+    const benefitPath = `benefitsUsed.${booking.benefitKey}`;
+    const allowancePath = `serviceAllowances.${booking.benefitKey}`;
+
+    const subscription = await Subscription.findOneAndUpdate(
+        {
+            _id: booking.subscription,
+            customer: booking.customer,
+            status: "active",
+            startDate: { $lte: now },
+            endDate: { $gt: now },
+            $or: [
+                { [allowancePath]: -1 },
+                {
+                    $expr: {
+                        $lt: [
+                            { $ifNull: [`$${benefitPath}`, 0] },
+                            { $ifNull: [`$${allowancePath}`, 0] }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            $inc: { [benefitPath]: 1 }
+        },
+        { session }
+    );
+
+    if (!subscription) {
+        throw new Error("NO_SUBSCRIPTION_BENEFIT");
+    }
+}
+
             updatedBooking = await Booking.findOneAndUpdate(
                 {
-                    _id: booking._id,
-                    status: "pending"
-                },
+    _id: booking._id,
+    status: booking.status,
+    professional: booking.professional
+},
                 {
                     $set: {
                         professional: professional._id,
@@ -478,9 +521,23 @@ const assignProfessional = async (req, res) => {
         if (error.message === "BOOKING_ALREADY_UPDATED") {
             return res.status(409).json({
                 success: false,
-                message: "Only pending bookings can be assigned"
+                message: "Only pending or rejected bookings can be assigned"
             });
         }
+
+        if (error.message === "SAME_REJECTED_PROFESSIONAL") {
+    return res.status(400).json({
+        success: false,
+        message: "Please select a different professional"
+    });
+}
+
+if (error.message === "NO_SUBSCRIPTION_BENEFIT") {
+    return res.status(409).json({
+        success: false,
+        message: "Customer does not have an available active subscription benefit for reassignment"
+    });
+}
 
         if (error.message === "SERVICE_CATEGORY_MISMATCH") {
             return res.status(400).json({
