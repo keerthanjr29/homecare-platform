@@ -10,6 +10,12 @@ import { useAuth } from "../context/useAuth";
 import api from "../services/api";
 import "./CustomerDashboard.css";
 import NotificationBell from "../components/NotificationBell";
+import familyImage from "../assets/homepage/customer-family.jpg";
+import cleaningImage from "../assets/homepage/service-cleaning.jpg";
+import plumbingImage from "../assets/homepage/service-plumbing.jpg";
+import electricalImage from "../assets/homepage/service-electrical.jpg";
+import acRepairImage from "../assets/homepage/service-ac-repair.jpg";
+import applianceRepairImage from "../assets/homepage/service-appliance-repair.jpg";
 
 const currency = (amount) =>
   new Intl.NumberFormat("en-IN", {
@@ -42,6 +48,14 @@ const categoryLabels = {
   electrical: "Electrical",
   "ac-repair": "AC repair",
   "appliance-repair": "Appliance repair",
+};
+
+const serviceImages = {
+  cleaning: cleaningImage,
+  plumbing: plumbingImage,
+  electrical: electricalImage,
+  "ac-repair": acRepairImage,
+  "appliance-repair": applianceRepairImage,
 };
 
 const dashboardSections = [
@@ -382,8 +396,9 @@ function CustomerDashboard() {
             <p>What can we take care of for you today?</p>
           </div>
           <div className="welcome-decoration">
-            <Home size={62} />
-          </div>
+  <Home size={62} />
+</div>
+
         </section>
 
         {notice && (
@@ -608,9 +623,15 @@ function CustomerDashboard() {
 
                   return (
                     <article className="service-card" key={service._id}>
-                      <div className="service-icon">
-                        <Wrench size={23} />
-                      </div>
+  <img
+    src={serviceImages[service.category] || familyImage}
+    alt={service.name}
+    className="service-card-image"
+  />
+
+  <div className="service-icon">
+    <Wrench size={23} />
+  </div>
 
                       <span className="service-category">
                         {categoryLabels[service.category] || service.category}
